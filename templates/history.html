@@ -1,0 +1,124 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analysis History | BioSequence{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Page Heading -->
+    <section class="hero">
+
+        <p class="tagline">YOUR RECORDS</p>
+
+        <h1>Analysis History</h1>
+
+        <p>View, search and download your previous DNA analyses.</p>
+
+    </section>
+
+
+    <!-- Search Section -->
+    <div class="analyzer-card">
+
+        <h2>Search Your Analyses</h2>
+
+        <form method="GET" action="{{ url_for('history') }}">
+
+            <label for="search">Search by DNA, Protein or Analysis ID</label>
+
+            <input
+                type="text"
+                name="search"
+                id="search"
+                placeholder="Enter DNA sequence, protein or ID..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit">Search</button>
+
+            <a href="{{ url_for('history') }}" class="back-button">
+                Clear Search
+            </a>
+
+        </form>
+
+    </div>
+
+
+    <!-- Saved Analysis Records -->
+    {% if analyses %}
+
+        {% for analysis in analyses %}
+
+            <div class="result-card">
+
+                <h3>Analysis #{{ analysis.id }}</h3>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ analysis.created_at }}
+                </p>
+
+                <hr>
+
+                <h4>Original DNA Sequence</h4>
+                <p>{{ analysis.dna }}</p>
+
+                <h4>Complementary DNA</h4>
+                <p>{{ analysis.complementary }}</p>
+
+                <h4>mRNA Sequence</h4>
+                <p>{{ analysis.mrna }}</p>
+
+                <h4>Protein Sequence</h4>
+                <p>
+                    {{ analysis.protein if analysis.protein else 'No protein translated' }}
+                </p>
+
+                <hr>
+
+                <!-- Download Report Button -->
+                <a
+                    href="{{ url_for('download_history', analysis_id=analysis.id) }}"
+                    style="
+                        display: inline-block;
+                        background-color: #2563eb;
+                        color: white;
+                        padding: 12px 22px;
+                        border-radius: 6px;
+                        text-decoration: none;
+                        font-weight: bold;
+                        margin-top: 10px;
+                    "
+                >
+                    Download Report
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="result-card">
+
+            <h3>No Matching Records Found</h3>
+
+            <p>
+                No saved analyses were found.
+                Try another search or analyze a new DNA sequence.
+            </p>
+
+            <a href="/" class="back-button">
+                Analyze DNA
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

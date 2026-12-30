@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | BioSequence{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <section class="analyzer-card">
+
+        <h2>Create Your Account</h2>
+
+        <p>Register to save and access your DNA analysis history.</p>
+
+        <form method="POST">
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required minlength="8">
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}">Login here</a>
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

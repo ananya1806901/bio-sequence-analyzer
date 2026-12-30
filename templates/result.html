@@ -1,0 +1,142 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analysis Results | BioSequence{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <section class="hero">
+        <p class="tagline">ANALYSIS COMPLETED</p>
+        <h1>Sequence Analysis Results</h1>
+        <p>Below are the results of your DNA sequence analysis.</p>
+    </section>
+
+    <!-- Original DNA -->
+    <div class="result-card">
+        <h3>Original DNA Sequence</h3>
+        <p>{{ result.dna }}</p>
+    </div>
+
+    <!-- Complementary DNA -->
+    <div class="result-card">
+        <h3>Complementary DNA</h3>
+        <p>{{ result.complementary }}</p>
+    </div>
+
+    <!-- mRNA -->
+    <div class="result-card">
+        <h3>mRNA Sequence</h3>
+        <p>{{ result.mrna }}</p>
+    </div>
+
+    <!-- Protein -->
+    <div class="result-card">
+        <h3>Protein Sequence</h3>
+        <p>
+            {{ result.protein if result.protein else 'No amino acids translated' }}
+        </p>
+    </div>
+
+    <!-- Sequence Statistics -->
+    <div class="result-card">
+
+        <h3>Sequence Statistics</h3>
+
+        <p>Sequence Length: {{ result.length }} bp</p>
+        <p>Adenine (A): {{ result.a_count }}</p>
+        <p>Thymine (T): {{ result.t_count }}</p>
+        <p>Guanine (G): {{ result.g_count }}</p>
+        <p>Cytosine (C): {{ result.c_count }}</p>
+        <p>GC Content: {{ result.gc_percentage }}%</p>
+        <p>AT Content: {{ result.at_percentage }}%</p>
+
+    </div>
+
+    <!-- Codon Analysis -->
+    <div class="result-card">
+
+        <h3>Codon Analysis</h3>
+
+        <h4>Start Codon Positions</h4>
+        <p>{{ result.start_codons }}</p>
+
+        <h4>Stop Codon Positions</h4>
+        <p>{{ result.stop_codons }}</p>
+
+    </div>
+
+    <!-- ORF Analysis -->
+    <div class="result-card">
+
+        <h3>Open Reading Frame (ORF) Analysis</h3>
+
+        {% if result.orfs %}
+
+            <h4>Total ORFs Detected: {{ result.orfs|length }}</h4>
+
+            {% for orf in result.orfs %}
+
+                <hr>
+
+                <h4>ORF {{ loop.index }}</h4>
+
+                <p><strong>Reading Frame:</strong> {{ orf.frame }}</p>
+
+                <p><strong>Start Position:</strong> {{ orf.start_position }}</p>
+
+                <p><strong>End Position:</strong> {{ orf.end_position }}</p>
+
+                <p><strong>Start Codon:</strong> {{ orf.start_codon }}</p>
+
+                <p><strong>Stop Codon:</strong> {{ orf.stop_codon }}</p>
+
+                <p><strong>ORF Length:</strong> {{ orf.orf_length }} bp</p>
+
+                <p><strong>ORF DNA:</strong> {{ orf.orf_sequence }}</p>
+
+                <p><strong>Translated Protein:</strong> {{ orf.protein }}</p>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No complete ORFs detected in the three forward reading frames.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="result-actions">
+
+        <form action="{{ url_for('download') }}" method="POST">
+
+            <input
+                type="hidden"
+                name="dna"
+                value="{{ result.dna }}"
+            >
+
+            <button type="submit">
+                Download Analysis Report
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('home') }}" class="back-button">
+            Analyze Another Sequence
+        </a>
+
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('history') }}" class="back-button">
+                View My History
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

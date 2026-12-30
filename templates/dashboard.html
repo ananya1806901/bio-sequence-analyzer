@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | BioSequence{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <section class="hero">
+
+        <p class="tagline">BIOINFORMATICS TOOL</p>
+
+        <h1>DNA to Protein Sequence Analyzer</h1>
+
+        <p>
+            Analyze DNA sequences, generate complementary strands,
+            transcribe DNA into RNA and translate sequences into proteins.
+        </p>
+
+    </section>
+
+    <section class="analyzer-card">
+
+        <h2>Sequence Analysis</h2>
+
+        <p>Enter your DNA sequence below to begin analysis.</p>
+
+        
+<form method="POST" enctype="multipart/form-data">
+
+    <label for="dna">Enter DNA Sequence</label>
+
+    <textarea
+        name="dna"
+        id="dna"
+        placeholder="Enter DNA sequence using A, T, G and C..."
+    >{{ dna if dna else '' }}</textarea>
+
+    <p class="upload-label">OR upload a FASTA file</p>
+
+    <input
+        type="file"
+        name="fasta_file"
+        accept=".fasta,.fa"
+    >
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <button type="submit">
+        Analyze Sequence
+    </button>
+
+</form>
+
+
+    </section>
+
+    <section class="features">
+
+        <div class="feature-card">
+
+            <h3>DNA Analysis</h3>
+
+            <p>
+                Validate and analyze nucleotide sequences.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>RNA Transcription</h3>
+
+            <p>
+                Convert DNA sequences into mRNA.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Protein Translation</h3>
+
+            <p>
+                Translate codons into amino acid sequences.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | BioSequence{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <section class="hero">
+
+        <p class="tagline">ACCOUNT INFORMATION</p>
+
+        <h1>My Profile</h1>
+
+        <p>View your account details and analysis activity.</p>
+
+    </section>
+
+    <!-- Profile Information -->
+
+    <div class="result-card">
+
+        <h2>Personal Information</h2>
+
+        <p>
+            <strong>Username:</strong>
+            {{ user.username }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ user.email }}
+        </p>
+
+        <p>
+            <strong>Account Created:</strong>
+            {{ user.created_at }}
+        </p>
+
+    </div>
+
+
+    <!-- Analysis Statistics -->
+
+    <div class="result-card">
+
+        <h2>Analysis Statistics</h2>
+
+        <h1>{{ total_analyses }}</h1>
+
+        <p>Total DNA Analyses Performed</p>
+
+    </div>
+
+
+    <!-- Profile Actions -->
+
+    <div class="result-actions">
+
+        <a href="{{ url_for('history') }}" class="back-button">
+            View My History
+        </a>
+
+        <a href="{{ url_for('home') }}" class="back-button">
+            Analyze New DNA
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
