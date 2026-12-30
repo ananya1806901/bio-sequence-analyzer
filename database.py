@@ -2,15 +2,29 @@
 import sqlite3
 import os
 
-# Always use the database file inside the project folder
+# Project directory
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATABASE = os.path.join(BASE_DIR, "biosequence.db")
+
+# Database location
+DATABASE = os.environ.get(
+    "DATABASE_PATH",
+    os.path.join(BASE_DIR, "biosequence.db")
+)
 
 
 def get_db_connection():
 
+    # Create database folder if required
+    db_folder = os.path.dirname(DATABASE)
+
+    if db_folder:
+        os.makedirs(db_folder, exist_ok=True)
+
+    # Connect to database
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
+
+    # Enable foreign key support
     conn.execute("PRAGMA foreign_keys = ON")
 
     return conn
@@ -20,33 +34,36 @@ def create_tables():
 
     conn = get_db_connection()
 
-    # Users table
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT NOT NULL UNIQUE,
-            email TEXT NOT NULL UNIQUE,
-            password TEXT NOT NULL,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    """)
+    try:
+        # Users table
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT NOT NULL UNIQUE,
+                email TEXT NOT NULL UNIQUE,
+                password TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
 
-    # DNA analysis history table
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS analyses (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL,
-            dna TEXT NOT NULL,
-            complementary TEXT,
-            mrna TEXT,
-            protein TEXT,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (user_id) REFERENCES users(id)
-        )
-    """)
+        # Analysis history table
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS analyses (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                dna TEXT NOT NULL,
+                complementary TEXT,
+                mrna TEXT,
+                protein TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            )
+        """)
 
-    conn.commit()
-    conn.close()
+        conn.commit()
+
+    finally:
+        conn.close()
 
 
 if __name__ == "__main__":
