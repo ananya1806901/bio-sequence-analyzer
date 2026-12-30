@@ -1,4 +1,4 @@
-
+import os
 from flask import Flask, render_template, request, send_file, session, redirect, url_for
 from sequence import analyze_sequence
 from auth import auth_bp
@@ -8,13 +8,11 @@ from io import StringIO, BytesIO
 
 app = Flask(__name__)
 
-# Session security
-app.secret_key = "biosequence-development-key-change-later"
+app.secret_key = os.environ.get("SECRET_KEY", "local-development-key")
 
-# Register authentication routes
 app.register_blueprint(auth_bp)
 
-# Create database tables
+
 create_tables()
 
 
@@ -340,4 +338,4 @@ Analysis Date:
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
